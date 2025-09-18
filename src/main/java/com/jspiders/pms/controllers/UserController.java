@@ -5,6 +5,7 @@ import com.jspiders.pms.dto.AddUserResponse;
 import com.jspiders.pms.services.UserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -14,6 +15,10 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 @Validated
 public class UserController {
+    private  final  UserController{
+        @Autowired
+
+    }
 
     @PostMapping
     public  ResponseEntity<String> AddUser(@RequestBody AddUserRequest addUserRequest){
@@ -22,9 +27,15 @@ public class UserController {
         System.out.println("role :"+addUserRequest.getRole());
         return ResponseEntity.ok("user created..");
     }
+    @PostMapping("/v2")
+    public  ResponseEntity<AddUserResponse> addUSerV2(@RequestBody AddUserRequest addUserRequest){
+        userService.createUser(addUserRequest);
+    }
+
 
     @GetMapping("/{name}")
     public  ResponseEntity<String> getUser(@PathVariable String name){
+
         return  ResponseEntity.ok("hello "+name);
     }
     @GetMapping("/{name}/{email}")
